@@ -19,7 +19,6 @@ School: CHHS
 Course: Computer Programming 20 - CSE2140 Second Language Programming 1
 
 */
-//
 
 package Mastery.lib;
 
@@ -58,7 +57,8 @@ public class package_check {
 						MAX_WEIGHT_KG, weight - MAX_WEIGHT_KG);
 			}
 			if (tooLarge) {
-				System.out.printf("- Volume limit exceeded: %.4f cubic m is over the %.1f cubic m limit by %.4f cubic m.%n",
+				System.out.printf(
+						"- Volume limit exceeded: %.4f cubic m is over the %.1f cubic m limit by %.4f cubic m.%n",
 						volume, MAX_VOLUME_M3, volume - MAX_VOLUME_M3);
 			}
 		} else {
@@ -70,9 +70,9 @@ public class package_check {
 	}
 
 	/*
-	 * Function: getPositiveNumber
-	 * Pre-condition:  scanner is open; prompt describes the value and its unit
-	 * Post-condition: returns a number greater than 0 (re-prompts until valid)
+	 * Function: getPositiveNumber Pre-condition: scanner is open; prompt describes
+	 * the value and its unit Post-condition: returns a number greater than 0
+	 * (re-prompts until valid)
 	 */
 	private static double getPositiveNumber(Scanner scanner, String prompt) {
 		while (true) {
@@ -95,58 +95,41 @@ public class package_check {
 	}
 }
 
-/* Screen Dump
-
-Test Case 1: Successful output, within both limits
-Enter the package weight in kg: 10
-Enter the package width in cm: 30
-Enter the package length in cm: 30
-Enter the package height in cm: 30
-The package was accepted (10.00 kg, 0.0270 cubic m).
-
-Test Case 2: Boundaries held, exactly at both limits
-Enter the package weight in kg: 27
-Enter the package width in cm: 100
-Enter the package length in cm: 100
-Enter the package height in cm: 10
-The package was accepted (27.00 kg, 0.1000 cubic m).
-
-Test Case 3: Weight boundary broken
-Enter the package weight in kg: 30
-Enter the package width in cm: 40
-Enter the package length in cm: 40
-Enter the package height in cm: 40
-The package is unacceptable.
-- Weight limit exceeded: 30.00 kg is over the 27 kg limit by 3.00 kg.
-
-Test Case 4: Volume boundary broken
-Enter the package weight in kg: 5
-Enter the package width in cm: 50
-Enter the package length in cm: 50
-Enter the package height in cm: 50
-The package is unacceptable.
-- Volume limit exceeded: 0.1250 cubic m is over the 0.1 cubic m limit by 0.0250 cubic m.
-
-Test Case 5: Both boundaries broken
-Enter the package weight in kg: 28.5
-Enter the package width in cm: 60
-Enter the package length in cm: 50
-Enter the package height in cm: 40
-The package is unacceptable.
-- Weight limit exceeded: 28.50 kg is over the 27 kg limit by 1.50 kg.
-- Volume limit exceeded: 0.1200 cubic m is over the 0.1 cubic m limit by 0.0200 cubic m.
-
-Test Case 6: Illogical inputs (-2, abc, 0), then valid inputs
-Enter the package weight in kg: -2
-Number must be greater than 0. Re-enter: 
-Enter the package weight in kg: abc
-Cannot use other symbols in place of a number. Re-enter: 
-Enter the package weight in kg: 0
-Number must be greater than 0. Re-enter: 
-Enter the package weight in kg: 12
-Enter the package width in cm: 20
-Enter the package length in cm: 20
-Enter the package height in cm: 20
-The package was accepted (12.00 kg, 0.0080 cubic m).
-
+/*
+ * Screen Dump
+ * 
+ * Test Case 1: Successful output, within both limits Enter the package weight
+ * in kg: 10 Enter the package width in cm: 30 Enter the package length in cm:
+ * 30 Enter the package height in cm: 30 The package was accepted (10.00 kg,
+ * 0.0270 cubic m).
+ * 
+ * Test Case 2: Boundaries held, exactly at both limits Enter the package weight
+ * in kg: 27 Enter the package width in cm: 100 Enter the package length in cm:
+ * 100 Enter the package height in cm: 10 The package was accepted (27.00 kg,
+ * 0.1000 cubic m).
+ * 
+ * Test Case 3: Weight boundary broken Enter the package weight in kg: 30 Enter
+ * the package width in cm: 40 Enter the package length in cm: 40 Enter the
+ * package height in cm: 40 The package is unacceptable. - Weight limit
+ * exceeded: 30.00 kg is over the 27 kg limit by 3.00 kg.
+ * 
+ * Test Case 4: Volume boundary broken Enter the package weight in kg: 5 Enter
+ * the package width in cm: 50 Enter the package length in cm: 50 Enter the
+ * package height in cm: 50 The package is unacceptable. - Volume limit
+ * exceeded: 0.1250 cubic m is over the 0.1 cubic m limit by 0.0250 cubic m.
+ * 
+ * Test Case 5: Both boundaries broken Enter the package weight in kg: 28.5
+ * Enter the package width in cm: 60 Enter the package length in cm: 50 Enter
+ * the package height in cm: 40 The package is unacceptable. - Weight limit
+ * exceeded: 28.50 kg is over the 27 kg limit by 1.50 kg. - Volume limit
+ * exceeded: 0.1200 cubic m is over the 0.1 cubic m limit by 0.0200 cubic m.
+ * 
+ * Test Case 6: Illogical inputs (-2, abc, 0), then valid inputs Enter the
+ * package weight in kg: -2 Number must be greater than 0. Re-enter: Enter the
+ * package weight in kg: abc Cannot use other symbols in place of a number.
+ * Re-enter: Enter the package weight in kg: 0 Number must be greater than 0.
+ * Re-enter: Enter the package weight in kg: 12 Enter the package width in cm:
+ * 20 Enter the package length in cm: 20 Enter the package height in cm: 20 The
+ * package was accepted (12.00 kg, 0.0080 cubic m).
+ * 
  */

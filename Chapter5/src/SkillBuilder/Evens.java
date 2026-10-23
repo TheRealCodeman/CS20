@@ -1,6 +1,6 @@
 package SkillBuilder;
 
-public class evens {
+public class Evens {
 
 	public static void main(String[] args) {
 		// Display even numbers between 1 and 20, inclusive

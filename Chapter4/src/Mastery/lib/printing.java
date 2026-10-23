@@ -40,11 +40,12 @@ public class printing {
 	}
 
 	public static void main(String[] args) {
-		
+
 		// Declare variable (int, because copies are always whole numbers)
 		int copies = 0;
 
-		// User-input debugging and automatically closes scanner when done (try-with-resources)
+		// User-input debugging and automatically closes scanner when done
+		// (try-with-resources)
 		try (Scanner scanner = new Scanner(System.in)) {
 			while (true) {
 				try {
@@ -61,16 +62,17 @@ public class printing {
 				} catch (InputMismatchException e) {
 					// Log input-error and clear the bad input from the Scanner buffer
 					if (!scanner.hasNextInt() && !scanner.hasNextLong()) {
-						
-						System.out.println("Cannot use decimals or other symbols in place of a whole number or enter a quantity unrealistically feasible. Re-enter: ");
-						}
-					
-					else {
-						
-						System.out.println("Do you think that amount is even available to the world? Re-enter: ");
-						
+
+						System.out.println(
+								"Cannot use decimals or other symbols in place of a whole number or enter a quantity unrealistically feasible. Re-enter: ");
 					}
-					
+
+					else {
+
+						System.out.println("Do you think that amount is even available to the world? Re-enter: ");
+
+					}
+
 					scanner.nextLine();
 				}
 			}
@@ -83,7 +85,6 @@ public class printing {
 		System.out.println("Price list entry triggered: " + rangeOf(rate.getKey()) + " copies = $"
 				+ String.format("%.2f", rate.getValue()) + " per copy");
 		System.out.printf("Total cost of %d copies: $%.2f%n", copies, copies * rate.getValue());
-
 
 	}
 
