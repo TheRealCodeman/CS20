@@ -1,10 +1,15 @@
 package SkillBuilder;
 
+import java.util.Scanner;
+
 public class TestCircle {
 
 	public static void main(String[] args) {
 	      //Copy and paste appropriate parts of this main method back to original file to add part 3:
-	    	Circle spot1 = new Circle(3)
+	    
+		Scanner scanner = new Scanner(System.in);
+		  
+		  Circle spot1 = new Circle(3)
 	    	{
 	    		@Override
 	    		public boolean equals(Object c) 
@@ -12,15 +17,15 @@ public class TestCircle {
 	    			Circle testObj = (Circle) c;
 
 	    	        if (testObj.getRadius() == radius) {
-	    	            return false;
-	    	        } else {
 	    	            return true;
+	    	        } else {
+	    	            return false;
 	    	        }
 	    		}
 	    		
 	    		@Override
 	    		public String toString() {
-	    	        String circleString = "Circle has a radius of: " + radius;
+	    	        String circleString = "\tCircle 1 has a radius of: " + radius;
 	    	        
 	    	        return circleString;
 	    	    }
@@ -36,18 +41,22 @@ public class TestCircle {
 	        System.out.println("\nPart 2: Overloaded Constructor is finished building\n");
 	        
 	        System.out.println("Part 3: ");
-	        Circle.displayAreaFormula();
+	        spot2.displayAreaFormula();
 	        
-	        System.out.println("\n\nPart 4: I feel like today's opposite day so the results of whether the radii match\nor not is opposite to the truth;\nthis was done for the sole purpose of overriding the the equals and toString methods:\n");
+	        System.out.println("\n\nPart 4:");
 
 	    	if (spot1.equals(spot2)) {
-	    	    System.out.println("\nObjects are equal.");
+	    	    System.out.println("\tObjects are equal.");
 	    	} else {
-	    	    System.out.println("Objects are not equal.");
+	    	    System.out.println("\tObjects are not equal.");
 	    	}
 
-	    	System.out.println(spot1);
+	    	System.out.println("\n" + spot1);
 	    	System.out.println(spot2);
-	    }
+	    
+		scanner.close();
+
+		}
+		
 
 }

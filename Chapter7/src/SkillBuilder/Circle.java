@@ -4,8 +4,12 @@
 
 package SkillBuilder;
 
+import java.util.Scanner;
+
 public class Circle {
 	
+	Scanner scanner = new Scanner(System.in);
+
 	// GET RID OF 3.14 constant and replace it with Math module/class in original
 	// file.
 	static final double PI = Math.PI;
@@ -35,7 +39,7 @@ public class Circle {
 	}
 	
 	//PART 3 Method
-	public static void displayAreaFormula() 
+	public void displayAreaFormula() 
     { 
     	System.out.print("The formula for the area of a circle is a=Pi*r*r"); 
     }
@@ -58,7 +62,7 @@ public class Circle {
      * post: A string representing the Circle object has been returned.
      */
     public String toString() {
-        String circleString = "Circle has radius " + radius;
+        String circleString = "\tCircle 2 has radius " + radius;
         
         return circleString;
     }
