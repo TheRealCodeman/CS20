@@ -1,18 +1,15 @@
 /*
 
-Program: MySavings.java          Last Date of this Revision: Nov 4, 2026
+Program: MySavings.java          Last Date of this Revision: November 24, 2026
 
-Purpose: An application that stores money using a digital piggy‑bank
+Purpose: An application that simulates a digital piggy-bank, allowing users to add nickels, dimes, and quarters, view their savings, and withdraw selected coins.
 
 IPO:
-    Input:   Keyboard numbers (as dollars & navigation), enter key
-    Process: (validate input, otherwise re‑prompt), then (depending on if it was navigation
-              or money) add or subtract from piggy‑bank object or return the number‑key
-              corresponds to according to navigation methods (e.g., adding to piggy‑bank –
-              nickel, dime, etc., removing from piggy‑bank, showing total, exit program)
-    Output:  Options on what to add (1. for nickel, 2 for dimes, etc, etc), total after
-              adding or subtracting from piggy‑bank, message asking how much money user
-              wants taken from bank, just total of money from piggy‑bank or goodbye message
+    Input:   Integer menu selections (0-6), coin quantities (non-negative integers), and a coin selection (1-3) when withdrawing. Reject non-integer quantities and menu numbers outside their permitted ranges, then re-prompt.
+
+    Process: Display the piggy-bank menu, validate menu selections and coin quantities, add the selected quantities of nickels, dimes, or quarters to the piggy-bank, calculate the total monetary value of stored coins, display coin counts and savings, process withdrawal selections, and repeat the menu until the user chooses to quit.
+
+    Output:  Menu options for adding coins, viewing savings, withdrawing coins, and quitting; messages explaining that pennies are unavailable; updated coin totals and monetary balances; withdrawal confirmations; input-validation messages; and a goodbye message.
 
 Author: Christian
 School: CHHS
@@ -22,134 +19,126 @@ Course: Computer Programming 20 - CSE3120 Second Language Programming 1
 
 package Mastery;
 
-import java.math.BigDecimal;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
- * Simple console‑based “digital piggy‑bank”.
+ * Simple console-based "digital piggy-bank".
  */
 public final class MySavings {
 
-  /** The live‑tracked total of money in this instance. */
-  private double total;
+	/** The live-tracked total of money in this instance. */
 
-  /** Coin values. */
-  private static final double NICKEL = 0.05;
-  private static final double DIME = 0.10;
-  private static final double QUARTER = 0.25;
+	int nickelCount = 0;
+	int dimeCount = 0;
+	int quarterCount = 0;
 
-  /** Runs the interactive menu. */
-  private void runPiggyBank() {
-	    try (Scanner scanner = new Scanner(System.in)) {
-	      int choice = promptChoice(scanner);
-	
-	      switch (choice) {
-	        case 1:
-	          System.out.println("You are not American; you are Canadian.");
-	          break;
-	
-	        case 2:
-	          System.out.print("Enter amount of nickels wanted: ");
-	          int nickelCount = scanner.nextInt();
-	          total += nickelCount * NICKEL;
-	          break;
-	
-	        case 3:
-	          System.out.print("Enter amount of dimes wanted: ");
-	          int dimeCount = scanner.nextInt();
-	          total += dimeCount * DIME;
-	          break;
-	
-	        case 4:
-	          System.out.print("Enter amount of quarters wanted: ");
-	          int quarterCount = scanner.nextInt();
-	          total += quarterCount * QUARTER;
-	          break;
-	
-	        case 5:
-	          System.out.println("Total: $"
-	              + BigDecimal.valueOf(total).stripTrailingZeros());
-	          break;
-	
-	        case 6:
-	          System.out.print(
-	              "Enter amount of money to take out of the bank (must be a multiple of 0.05): ");
-	          double withdrawal = scanner.nextDouble();
-	          total -= withdrawal;
-	          break;
-	
-	        default:
-	          // This should never happen because input is validated.
-	          throw new IllegalStateException("Unexpected menu choice: " + choice);
-      }
-    }
-  }
+	/** Coin values. */
+	static final double NICKEL = 0.05;
+	static final double DIME = 0.10;
+	static final double QUARTER = 0.25;
 
-  /**
-   * Prompts the user until a valid menu choice (0‑6) is entered.
-   *
-   * @param scanner the {@link Scanner} used for input
-   * @return a valid menu option
-   */
-  private static int promptChoice(Scanner scanner) {
-    System.out.print(
-        "Navigate using number keys then enter:\n"
-            + "0. Quit\n"
-        	+ "1. Add a penny\n"
-            + "2. Add a nickel\n"
-            + "3. Add a dime\n"
-            + "4. Add a quarter\n"
-            + "5. Show total\n"
-            + "6. Take money out of bank\n"
-            + "\nEnter a choice: ");
+	private Scanner scanner = new Scanner(System.in);
 
-    while (true) {
-      try {
-        int value = scanner.nextInt();
-        if (value >= 0 && value <= 6) {
-          return value;
-        }
-        System.out.print("You did not select a functioning number key. Try again: ");
-      } catch (InputMismatchException e) {
-        System.out.print("You cannot enter symbols that do not match the context. Try again: ");
-        scanner.nextLine(); // discard invalid input
-      }
-    }
-  }
+	/*
+	 * This debugs all faulty inputs by call and with appropriate arguments plugged
+	 * to avoid repetitive loop-containing try-catch blocks. Also prompts the user
+	 * until a valid integer within [min, max] is entered.
+	 */
+	private final int getValidInt(String prompt, int min, int max) {
+		while (true) {
+			System.out.print(prompt);
+			try {
+				int value = scanner.nextInt();
 
-  // Main console process:
-  public static void main(String[] args) {
-    MySavings piggyBank = new MySavings();
-    piggyBank.runPiggyBank();
+				if (value >= min && value <= max) {
+					return value;
+				} else {
+					System.out.println("That number wasn't mapped to anything.");
+				}
 
-    
-    try (Scanner scanner = new Scanner(System.in))
-    {
-    	System.out.print("\nThis process has concluded.\nWould you like to start another?\nType 1 for yes or 2 for no: ");
-    	int exitInt = scanner.nextInt();
-    	if (exitInt == 1) 
-    	{
-    		System.exit(0);
-    	}
-    	
-    	else if (exitInt == 2) 
-    	{
-    		System.out.println("Starting new process...\n\n");
-    		piggyBank.runPiggyBank();
-    	}
-    }
-    
-    catch (Exception e)
-    {
-    	System.out.print("You triggered an error saying: " + e);
-    }
-  }
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (Exception e) {
+				System.out.println("Error: " + e + "\nYou cannot enter non-integers. Try again!\n");
+				scanner.nextLine(); // Clear invalid input from scanner buffer
+			}
+		}
+	}
+
+	/** Runs the interactive menu. */
+	void runPiggyBank() {
+
+		while (true) {
+
+			int choice = getValidInt("Navigate using number keys then enter:\n" + "0. Quit\n" + "1. Add a penny\n"
+					+ "2. Add a nickel\n" + "3. Add a dime\n" + "4. Add a quarter\n" + "5. Show total\n"
+					+ "6. Take money out of bank\n" + "\nEnter a choice: ", 0, 6);
+
+			switch (choice) {
+
+			case 0:
+				System.out.print("Goodbye!");
+				System.exit(0);
+				break;
+
+			case 1:
+				System.out.println("Pennies are decommisioned in Canada.\n");
+				break;
+
+			case 2:
+				int nickelCount = getValidInt("Enter amount of nickels wanted: ", 0, Integer.MAX_VALUE);
+				this.nickelCount += nickelCount;
+				break;
+
+			case 3:
+				int dimeCount = getValidInt("Enter amount of dimes wanted: ", 0, Integer.MAX_VALUE);
+				this.dimeCount += dimeCount;
+				break;
+
+			case 4:
+				int quarterCount = getValidInt("Enter amount of quarters wanted: ", 0, Integer.MAX_VALUE);
+				this.quarterCount += quarterCount;
+				break;
+
+			case 5:
+				double total = (double) NICKEL * this.nickelCount + DIME * this.dimeCount + QUARTER * this.quarterCount;
+
+				System.out.println("Total: $" + String.format("%.2f", total) + "\nNickels: " + this.nickelCount
+						+ "\nDimes: " + this.dimeCount + "\nQuarters: " + this.quarterCount);
+				break;
+
+			case 6:
+				System.out.print(
+						"Enter a number from the list representing" + " the type of coin you want to take out: \n"
+								+ "    1. Nickels\n" + "    2. Dimes\n" + "    3. Quarters\n\n");
+
+				int coinType = scanner.nextInt();
+
+				switch (coinType) {
+
+				case 1:
+					nickelCount = getValidInt("\n\nEnter how many nickels you want to withdraw: ", 0,
+							Integer.MAX_VALUE);
+					this.nickelCount -= nickelCount;
+					System.out.println("Withdrawn!");
+					break;
+
+				case 2:
+					dimeCount = getValidInt("\n\nEnter how many nickels you want to withdraw: ", 0, Integer.MAX_VALUE);
+					this.nickelCount -= dimeCount;
+					System.out.println("Withdrawn!");
+					break;
+
+				case 3:
+					quarterCount = getValidInt("\n\nEnter how many nickels you want to withdraw: ", 0,
+							Integer.MAX_VALUE);
+					this.quarterCount -= quarterCount;
+					System.out.println("Withdrawn!");
+					break;
+				}
+
+				break;
+			}
+		}
+	}
 }
-
-/* Screen Dump
-
-Test Case 1: Successful output:
-
-
- */

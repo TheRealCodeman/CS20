@@ -30,7 +30,9 @@ public class TestRectangle {
     	        return rectangleString;
     	    }
     		
-    	}; //This completes the c1 object declaration + override/redefine statement.
+    	}; /* This completes the c1 object declaration + override/redefine statement. 
+    		* Also these work without needing a foreign class that extends or implements
+    	 	* because both are defined in java.lang.Object, a resource of the compiler.*/
 		
 		System.out.print("Part 1:\nEnter a length:\n");
 		double input1 = scanner.nextDouble();
