@@ -1,7 +1,6 @@
 package SkillBuilder;
 
 import java.text.DecimalFormat;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class TimeConverter {
@@ -9,7 +8,7 @@ public class TimeConverter {
 	private static final int MINUTES_PER_HOUR = 60;
 	private static final int HOURS_PER_DAY = 24;
 	private static final int EXIT_CHOICE = 5; // last menu option
-	private static final double MAX_AMOUNT = 1_000_000_000; // keeps results readable
+	private static final int MAX_AMOUNT = 1_000_000_000; // keeps results readable
 	private static final DecimalFormat FORMAT = new DecimalFormat("#,##0.####");
 	private static final Scanner scanner = new Scanner(System.in);
 
@@ -20,19 +19,19 @@ public class TimeConverter {
 		while (choice != EXIT_CHOICE) {
 			switch (choice) {
 				case 1:
-					double hours = getAmount("Enter the number of hours: ");
+					double hours = getValidDouble("Enter the number of hours: ", 0, MAX_AMOUNT);
 					displayResult(hours, "hour", hoursToMinutes(hours), "minute");
 					break;
 				case 2:
-					double days = getAmount("Enter the number of days: ");
+					double days = getValidDouble("Enter the number of days: ", 0, MAX_AMOUNT);
 					displayResult(days, "day", daysToHours(days), "hour");
 					break;
 				case 3:
-					double minutes = getAmount("Enter the number of minutes: ");
+					double minutes = getValidDouble("Enter the number of minutes: ", 0, MAX_AMOUNT);
 					displayResult(minutes, "minute", minutesToHours(minutes), "hour");
 					break;
 				default: // 4, the only other choice getMenuChoice() allows
-					double hoursForDays = getAmount("Enter the number of hours: ");
+					double hoursForDays = getValidDouble("Enter the number of hours: ", 0, MAX_AMOUNT);
 					displayResult(hoursForDays, "hour", hoursToDays(hoursForDays), "day");
 					break;
 			}
@@ -52,37 +51,53 @@ public class TimeConverter {
 		System.out.println("4. Hours to days");
 		System.out.println("5. Exit");
 
-		while (true) {
-			try {
-				System.out.print("Choose an option (1 to 5): ");
-				int choice = scanner.nextInt();
+		return getValidInt("Choose an option (1 to 5): ", 1, EXIT_CHOICE);
+	}
 
-				if (choice >= 1 && choice <= EXIT_CHOICE) {
-					return choice;
+	// Returns a whole number from min to max (re-prompts until valid)
+	private static int getValidInt(String prompt, int min, int max) {
+		while (true) {
+			System.out.print(prompt);
+
+			try {
+				int value = scanner.nextInt();
+
+				if (value >= min && value <= max) {
+					return value;
 				}
-				System.out.println("Option must be a whole number from 1 to 5. Re-enter: ");
-			} catch (InputMismatchException e) {
-				System.out.println("Option must be a whole number from 1 to 5. Re-enter: ");
-				scanner.nextLine(); // clear the bad input
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-integers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}
 
-	// Returns a valid amount from 0 to 1,000,000,000
-	private static double getAmount(String prompt) {
+	// Returns a number from min to max (re-prompts until valid; NaN is rejected too)
+	private static double getValidDouble(String prompt, int min, int max) {
 		while (true) {
-			try {
-				System.out.print(prompt);
-				double amount = scanner.nextDouble();
+			System.out.print(prompt);
 
-				// NaN fails both comparisons, so it is rejected too
-				if (amount >= 0 && amount <= MAX_AMOUNT) {
-					return amount;
+			try {
+				double value = scanner.nextDouble();
+
+				if (value >= min && value <= max) {
+					return value;
 				}
-				System.out.println("Amount must be a number from 0 to 1,000,000,000. Re-enter: ");
-			} catch (InputMismatchException e) {
-				System.out.println("Cannot use letters or other symbols in place of a number. Re-enter: ");
-				scanner.nextLine(); // clear the bad input
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-numbers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}

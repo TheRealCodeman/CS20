@@ -22,13 +22,12 @@ IPO:
 
 Author: Christian
 School: CHHS
-Course: Computer Programming 20 - CSE2110 Second Language Programming 1
+Course: Computer Programming 20 - CSE2140 Second Language Programming 1
 
 */
 
 package Mastery;
 
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class PrimeNumber {
@@ -41,12 +40,15 @@ public class PrimeNumber {
 	public static void main(String[] args) {
 		// Part (a): check one number
 		System.out.println("Part A: Prime Check");
-		displayPrimeCheck(getWholeNumber("Enter a whole number: "));
+		displayPrimeCheck(
+				getValidInt("Enter a whole number: ", Integer.MIN_VALUE, Integer.MAX_VALUE));
 
 		// Part (b): list the primes between two numbers
 		System.out.println("\nPart B: Primes Between Two Numbers");
-		int first = getWholeNumber("Enter the first whole number: ");
-		int second = getWholeNumber("Enter the second whole number: ");
+		int first = getValidInt("Enter the first whole number: ", Integer.MIN_VALUE,
+				Integer.MAX_VALUE);
+		int second = getValidInt("Enter the second whole number: ", Integer.MIN_VALUE,
+				Integer.MAX_VALUE);
 		displayPrimesBetween(Math.min(first, second), Math.max(first, second));
 
 		// Close scanner
@@ -54,21 +56,29 @@ public class PrimeNumber {
 	}
 
 	/*
-	 * Function: getWholeNumber Pre-condition: prompt describes the number to enter
-	 * Post-condition: returns a valid whole number (re-prompts until one is
-	 * entered)
+	 * Function: getValidInt Pre-condition: scanner is open; prompt describes the
+	 * number to enter Post-condition: returns a whole number from min to max
+	 * (re-prompts until valid)
 	 */
-	private static int getWholeNumber(String prompt) {
-		// User-input debugging
+	private static int getValidInt(String prompt, int min, int max) {
 		while (true) {
+			System.out.print(prompt);
+
 			try {
-				// User prompt
-				System.out.print(prompt);
-				return scanner.nextInt();
-			} catch (InputMismatchException e) {
-				// Log input-error and clear the bad input from the Scanner buffer
-				System.out.println("Primes are whole numbers. Cannot use decimals or other symbols. Re-enter: ");
-				scanner.nextLine();
+				int value = scanner.nextInt();
+
+				if (value >= min && value <= max) {
+					return value;
+				}
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-integers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}
@@ -186,17 +196,15 @@ public class PrimeNumber {
  * second whole number: 7 Prime numbers from 7 to 7: 7 Total: 1 prime number.
  * 
  * Test Case 6: Illogical inputs (abc, 2.5, x) rejected, then valid inputs (0, 1
- * to 100) Part A: Prime Check Enter a whole number: abc Primes are whole
- * numbers. Cannot use decimals or other symbols. Re-enter: Enter a whole
- * number: 2.5 Primes are whole numbers. Cannot use decimals or other symbols.
- * Re-enter: Enter a whole number: 0 0 is not prime: a prime number must be
- * greater than 1.
+ * to 100) Part A: Prime Check Enter a whole number: abc You cannot enter
+ * non-integers. Try again! Enter a whole number: 2.5 You cannot enter
+ * non-integers. Try again! Enter a whole number: 0 0 is not prime: a prime
+ * number must be greater than 1.
  * 
- * Part B: Primes Between Two Numbers Enter the first whole number: x Primes are
- * whole numbers. Cannot use decimals or other symbols. Re-enter: Enter the
- * first whole number: 1 Enter the second whole number: 100 Prime numbers from 1
- * to 100: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89
- * 97 Total: 25 prime numbers.
+ * Part B: Primes Between Two Numbers Enter the first whole number: x You cannot
+ * enter non-integers. Try again! Enter the first whole number: 1 Enter the
+ * second whole number: 100 Prime numbers from 1 to 100: 2 3 5 7 11 13 17 19 23
+ * 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 Total: 25 prime numbers.
  * 
  * Test Case 7: Boundary held, largest possible int (2147483647) with no
  * overflow Part A: Prime Check Enter a whole number: 2147483647 2147483647 is

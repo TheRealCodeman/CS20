@@ -2,7 +2,6 @@ package SkillBuilder;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Exponentiation {
@@ -13,8 +12,10 @@ public class Exponentiation {
 	private static final Scanner scanner = new Scanner(System.in);
 
 	public static void main(String[] args) {
-		double base = getBase("Enter the base (any number): ");
-		int exponent = getExponent("Enter the exponent (a whole number): ");
+		double base = getValidDouble("Enter the base (any number): ", -Double.MAX_VALUE,
+				Double.MAX_VALUE);
+		int exponent = getValidInt("Enter the exponent (a whole number): ", Integer.MIN_VALUE,
+				Integer.MAX_VALUE);
 
 		// 0 to a negative power means dividing by 0
 		if (base == 0 && exponent < 0) {
@@ -36,34 +37,50 @@ public class Exponentiation {
 		scanner.close();
 	}
 
-	// Returns a valid base (any real number)
-	private static double getBase(String prompt) {
+	// Returns a number from min to max (re-prompts until valid; NaN and Infinity are rejected)
+	private static double getValidDouble(String prompt, double min, double max) {
 		while (true) {
-			try {
-				System.out.print(prompt);
-				double base = scanner.nextDouble();
+			System.out.print(prompt);
 
-				// Rejects "NaN" and "Infinity"
-				if (Double.isFinite(base)) {
-					return base;
+			try {
+				double value = scanner.nextDouble();
+
+				if (value >= min && value <= max) {
+					return value;
 				}
-				System.out.println("The base must be a real number. Re-enter: ");
-			} catch (InputMismatchException e) {
-				System.out.println("Cannot use letters or other symbols in place of a number. Re-enter: ");
-				scanner.nextLine(); // clear the bad input
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-numbers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}
 
-	// Returns a valid whole-number exponent
-	private static int getExponent(String prompt) {
+	// Returns a whole number from min to max (re-prompts until valid)
+	private static int getValidInt(String prompt, int min, int max) {
 		while (true) {
+			System.out.print(prompt);
+
 			try {
-				System.out.print(prompt);
-				return scanner.nextInt();
-			} catch (InputMismatchException e) {
-				System.out.println("The exponent must be a whole number from -2147483648 to 2147483647. Re-enter: ");
-				scanner.nextLine(); // clear the bad input
+				int value = scanner.nextInt();
+
+				if (value >= min && value <= max) {
+					return value;
+				}
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-integers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}

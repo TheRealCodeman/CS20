@@ -22,13 +22,12 @@ IPO:
 
 Author: Christian
 School: CHHS
-Course: Computer Programming 20 - CSE2110 Second Language Programming 1
+Course: Computer Programming 20 - CSE2140 Second Language Programming 1
 
 */
 
 package Mastery;
 
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class PrimeFactors {
@@ -39,35 +38,36 @@ public class PrimeFactors {
 
 	public static void main(String[] args) {
 		// Input, then process and output
-		displayPrimeFactors(getPositiveInteger("Enter a positive integer: "));
+		displayPrimeFactors(getValidInt("Enter a positive integer: ", 1, Integer.MAX_VALUE));
 
 		// Close scanner
 		scanner.close();
 	}
 
 	/*
-	 * Function: getPositiveInteger Pre-condition: prompt describes the number to
-	 * enter Post-condition: returns a whole number of 1 or more (re-prompts until
-	 * one is entered)
+	 * Function: getValidInt Pre-condition: scanner is open; prompt describes the
+	 * number to enter Post-condition: returns a whole number from min to max
+	 * (re-prompts until valid)
 	 */
-	private static int getPositiveInteger(String prompt) {
-		// User-input debugging
+	private static int getValidInt(String prompt, int min, int max) {
 		while (true) {
+			System.out.print(prompt);
+
 			try {
-				// User prompt
-				System.out.print(prompt);
 				int value = scanner.nextInt();
 
-				// Verify number is within allowed range
-				if (value >= 1) {
+				if (value >= min && value <= max) {
 					return value;
 				}
-				System.out.println("Number must be a positive integer (1 or more). Re-enter: ");
-			} catch (InputMismatchException e) {
-				// Log input-error and clear the bad input from the Scanner buffer
-				System.out.println("Must be a whole number up to 2147483647. Cannot use decimals or other symbols. "
-						+ "Re-enter: ");
-				scanner.nextLine();
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-integers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}
@@ -137,15 +137,14 @@ public class PrimeFactors {
  * no primes.
  * 
  * Test Case 6: Illogical inputs (-5, abc, 0, 4.5, 9999999999), then valid input
- * (1001) Enter a positive integer: -5 Number must be a positive integer (1 or
- * more). Re-enter: Enter a positive integer: abc Must be a whole number up to
- * 2147483647. Cannot use decimals or other symbols. Re-enter: Enter a positive
- * integer: 0 Number must be a positive integer (1 or more). Re-enter: Enter a
- * positive integer: 4.5 Must be a whole number up to 2147483647. Cannot use
- * decimals or other symbols. Re-enter: Enter a positive integer: 9999999999
- * Must be a whole number up to 2147483647. Cannot use decimals or other
- * symbols. Re-enter: Enter a positive integer: 1001 The prime factors of 1001
- * are: 7, 11, 13 Check: 7 * 11 * 13 = 1001
+ * (1001) Enter a positive integer: -5 That number was out of range. Please
+ * enter a number between 1 and 2147483647. Enter a positive integer: abc You
+ * cannot enter non-integers. Try again! Enter a positive integer: 0 That number
+ * was out of range. Please enter a number between 1 and 2147483647. Enter a
+ * positive integer: 4.5 You cannot enter non-integers. Try again! Enter a
+ * positive integer: 9999999999 You cannot enter non-integers. Try again! Enter
+ * a positive integer: 1001 The prime factors of 1001 are: 7, 11, 13 Check: 7 *
+ * 11 * 13 = 1001
  * 
  * Test Case 7: Boundary held, largest possible int (2147483647, prime) with no
  * overflow Enter a positive integer: 2147483647 The prime factors of 2147483647

@@ -34,7 +34,6 @@ Course: Computer Programming 20 - CSE2140 Second Language Programming 1
 package Mastery;
 
 import java.text.DecimalFormat;
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class MetricConversion {
@@ -45,7 +44,7 @@ public class MetricConversion {
 	private static final double M_PER_YARD = 0.91;
 	private static final double KM_PER_MILE = 1.6;
 	private static final int EXIT_CHOICE = 9; // last menu option
-	private static final double MAX_LENGTH = 1_000_000_000; // keeps results readable
+	private static final int MAX_LENGTH = 1_000_000_000; // keeps results readable
 	private static final DecimalFormat FORMAT = new DecimalFormat("#,##0.####"); // no trailing 0s
 	private static final Scanner scanner = new Scanner(System.in); // shared by all input methods
 
@@ -54,7 +53,7 @@ public class MetricConversion {
 
 		// Repeat until the user chooses to exit
 		while (choice != EXIT_CHOICE) {
-			double length = getLength();
+			double length = getValidDouble("Enter the length to convert: ", 0, MAX_LENGTH);
 
 			switch (choice) {
 			case 1:
@@ -93,7 +92,8 @@ public class MetricConversion {
 
 	/*
 	 * Function: getMenuChoice Pre-condition: none Post-condition: displays the menu
-	 * and returns a whole number from 1 to 9 (re-prompts until one is entered)
+	 * and returns a whole number from 1 to 9 (getValidInt re-prompts until one is
+	 * entered)
 	 */
 	private static int getMenuChoice() {
 		System.out.println("\n1. Inches to centimeters    2. Centimeters to inches");
@@ -102,47 +102,61 @@ public class MetricConversion {
 		System.out.println("7. Miles to kilometers      8. Kilometers to miles");
 		System.out.println("9. Exit");
 
-		// User-input debugging
-		while (true) {
-			try {
-				// User prompt
-				System.out.print("Choose a conversion (1 to 9): ");
-				int choice = scanner.nextInt();
+		return getValidInt("Choose a conversion (1 to 9): ", 1, EXIT_CHOICE);
+	}
 
-				// Verify number is within allowed range
-				if (choice >= 1 && choice <= EXIT_CHOICE) {
-					return choice;
+	/*
+	 * Function: getValidInt Pre-condition: scanner is open; prompt describes the
+	 * number to enter Post-condition: returns a whole number from min to max
+	 * (re-prompts until valid)
+	 */
+	private static int getValidInt(String prompt, int min, int max) {
+		while (true) {
+			System.out.print(prompt);
+
+			try {
+				int value = scanner.nextInt();
+
+				if (value >= min && value <= max) {
+					return value;
 				}
-				System.out.println("Choice must be a whole number from 1 to 9. Re-enter: ");
-			} catch (InputMismatchException e) {
-				// Log input-error and clear the bad input from the Scanner buffer
-				System.out.println("Choice must be a whole number from 1 to 9. Re-enter: ");
-				scanner.nextLine();
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-integers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}
 
 	/*
-	 * Function: getLength Pre-condition: none Post-condition: returns a number from
-	 * 0 to 1,000,000,000 (re-prompts until one is entered)
+	 * Function: getValidDouble Pre-condition: scanner is open; prompt describes
+	 * the number to enter Post-condition: returns a number from min to max
+	 * (re-prompts until valid; NaN fails both comparisons, so it is rejected)
 	 */
-	private static double getLength() {
-		// User-input debugging
+	private static double getValidDouble(String prompt, int min, int max) {
 		while (true) {
-			try {
-				// User prompt
-				System.out.print("Enter the length to convert: ");
-				double length = scanner.nextDouble();
+			System.out.print(prompt);
 
-				// Verify number is within allowed range (NaN fails both comparisons)
-				if (length >= 0 && length <= MAX_LENGTH) {
-					return length;
+			try {
+				double value = scanner.nextDouble();
+
+				if (value >= min && value <= max) {
+					return value;
 				}
-				System.out.println("Length must be a number from 0 to 1,000,000,000. Re-enter: ");
-			} catch (InputMismatchException e) {
-				// Log input-error and clear the bad input from the Scanner buffer
-				System.out.println("Cannot use letters or other symbols in place of a number. Re-enter: ");
-				scanner.nextLine();
+
+				System.out.println("That number was out of range.");
+
+				System.out.println("Please enter a number between " + min + " and " + max + ".\n");
+
+			} catch (java.util.InputMismatchException e) {
+				System.out.println("You cannot enter non-numbers. Try again!\n");
+
+				scanner.nextLine(); // Clears invalid input from the scanner buffer.
 			}
 		}
 	}
@@ -308,18 +322,19 @@ public class MetricConversion {
  * Inches to centimeters 2. Centimeters to inches 3. Feet to centimeters 4.
  * Centimeters to feet 5. Yards to meters 6. Meters to yards 7. Miles to
  * kilometers 8. Kilometers to miles 9. Exit Choose a conversion (1 to 9): 0
- * Choice must be a whole number from 1 to 9. Re-enter: Choose a conversion (1
- * to 9): 10 Choice must be a whole number from 1 to 9. Re-enter: Choose a
- * conversion (1 to 9): abc Choice must be a whole number from 1 to 9. Re-enter:
- * Choose a conversion (1 to 9): 3.5 Choice must be a whole number from 1 to 9.
- * Re-enter: Choose a conversion (1 to 9): 3 Enter the length to convert: -1
- * Length must be a number from 0 to 1,000,000,000. Re-enter: Enter the length
- * to convert: xyz Cannot use letters or other symbols in place of a number.
- * Re-enter: Enter the length to convert: NaN Length must be a number from 0 to
- * 1,000,000,000. Re-enter: Enter the length to convert: Infinity Length must be
- * a number from 0 to 1,000,000,000. Re-enter: Enter the length to convert:
- * 1000000001 Length must be a number from 0 to 1,000,000,000. Re-enter: Enter
- * the length to convert: 0 0 feet = 0 centimeters
+ * That number was out of range. Please enter a number between 1 and 9. Choose a
+ * conversion (1 to 9): 10 That number was out of range. Please enter a number
+ * between 1 and 9. Choose a conversion (1 to 9): abc You cannot enter
+ * non-integers. Try again! Choose a conversion (1 to 9): 3.5 You cannot enter
+ * non-integers. Try again! Choose a conversion (1 to 9): 3 Enter the length to
+ * convert: -1 That number was out of range. Please enter a number between 0 and
+ * 1000000000. Enter the length to convert: xyz You cannot enter non-numbers.
+ * Try again! Enter the length to convert: NaN That number was out of range.
+ * Please enter a number between 0 and 1000000000. Enter the length to convert:
+ * Infinity That number was out of range. Please enter a number between 0 and
+ * 1000000000. Enter the length to convert: 1000000001 That number was out of
+ * range. Please enter a number between 0 and 1000000000. Enter the length to
+ * convert: 0 0 feet = 0 centimeters
  * 
  * 1. Inches to centimeters 2. Centimeters to inches 3. Feet to centimeters 4.
  * Centimeters to feet 5. Yards to meters 6. Meters to yards 7. Miles to
